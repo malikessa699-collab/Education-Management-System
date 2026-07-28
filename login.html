@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - EduManage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">🎓</div>
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to your EduManage account</p>
+      </div>
+      <form id="loginForm" onsubmit="event.preventDefault(); showToast('Login successful! Redirecting...', 'success');">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com" required>
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div style="position:relative;">
+            <input type="password" class="form-input" placeholder="Enter your password" required style="padding-right:40px;">
+            <span class="toggle-password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;user-select:none;">👁️</span>
+          </div>
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group" style="display:flex;justify-content:space-between;align-items:center;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:var(--secondary-600);cursor:pointer;">
+            <input type="checkbox" style="width:16px;height:16px;accent-color:var(--primary-600);"> Remember me
+          </label>
+          <a href="forgot-password.html" style="font-size:0.85rem;color:var(--primary-600);font-weight:500;">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;">Sign In</button>
+      </form>
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Create one</a>
+      </div>
+      <div style="margin-top:24px;padding:16px;background:var(--primary-50);border-radius:var(--radius);font-size:0.8rem;color:var(--secondary-600);">
+        <strong style="color:var(--primary-700);">Demo Credentials:</strong><br>
+        Admin: admin@edumanage.com / password123<br>
+        Teacher: teacher@edumanage.com / password123<br>
+        Student: student@edumanage.com / password123
+      </div>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

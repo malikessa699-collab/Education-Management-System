@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - EduManage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Mini chart bars for dashboard */
+    .mini-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 40px;
+      margin-top: 12px;
+    }
+    .mini-chart .bar {
+      width: 8px;
+      border-radius: 4px 4px 0 0;
+      background: var(--primary-200);
+      transition: height 0.3s;
+    }
+    .mini-chart .bar:nth-child(1) { height: 24px; }
+    .mini-chart .bar:nth-child(2) { height: 32px; }
+    .mini-chart .bar:nth-child(3) { height: 18px; }
+    .mini-chart .bar:nth-child(4) { height: 28px; }
+    .mini-chart .bar:nth-child(5) { height: 36px; }
+    .mini-chart .bar:nth-child(6) { height: 22px; }
+    .mini-chart .bar:nth-child(7) { height: 30px; }
+    .mini-chart .bar.fill { background: var(--primary-500); }
+
+    /* Settings icon grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="dashboard-sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span style="font-size:1.4rem;">🎓</span>
+        <span>EduManage Admin</span>
+      </div>
+
+      <div class="sidebar-section-title">Main Menu</div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="active">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#students">
+          <span class="nav-icon">👨‍🎓</span> Students
+        </a>
+        <a href="#courses">
+          <span class="nav-icon">📚</span> Courses
+        </a>
+        <a href="#faculty">
+          <span class="nav-icon">👨‍🏫</span> Faculty
+        </a>
+        <a href="#admissions">
+          <span class="nav-icon">📋</span> Admissions
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">System</div>
+      <nav class="sidebar-nav">
+        <a href="#users">
+          <span class="nav-icon">👤</span> Users
+        </a>
+        <a href="#settings">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div style="padding:20px;margin-top:auto;">
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 0;">
+          <div class="dashboard-avatar" style="width:36px;height:36px;font-size:0.8rem;">A</div>
+          <div class="dashboard-user-info">
+            <div class="user-name" style="font-size:0.85rem;">Admin User</div>
+            <div class="user-role">Super Admin</div>
+          </div>
+        </div>
+        <a href="login.html" id="logoutBtn" style="display:flex;align-items:center;gap:8px;padding:10px 14px;color:var(--secondary-400);font-size:0.85rem;border-radius:var(--radius);transition:all 0.2s;margin-top:4px;">🚪 Logout</a>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="dashboard-main">
+
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="dashboard-header-right">
+          <div class="notification-bell" id="notificationBell">
+            🔔
+            <span class="notification-dot" id="notificationDot"></span>
+          </div>
+          <div class="dashboard-user">
+            <div class="dashboard-user-info">
+              <div class="user-name">Admin User</div>
+              <div class="user-role">Super Admin</div>
+            </div>
+            <div class="dashboard-avatar">A</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== DASHBOARD SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section active" id="dashboard-section">
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon blue">👨‍🎓</div>
+            <div>
+              <div class="stat-card-value">1,247</div>
+              <div class="stat-card-label">Total Students</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green">📚</div>
+            <div>
+              <div class="stat-card-value">48</div>
+              <div class="stat-card-label">Active Courses</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon yellow">👨‍🏫</div>
+            <div>
+              <div class="stat-card-value">36</div>
+              <div class="stat-card-label">Faculty Members</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon red">📋</div>
+            <div>
+              <div class="stat-card-value">12</div>
+              <div class="stat-card-label">New Applications</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="margin-bottom:24px;">
+          <h3 style="font-size:0.95rem;color:var(--secondary-700);margin-bottom:14px;">Quick Actions</h3>
+          <div class="quick-action-grid">
+            <div class="quick-action-item" onclick="window.addStudent()">
+              <div class="qa-icon blue">➕</div>
+              <span class="qa-label">Add Student</span>
+            </div>
+            <div class="quick-action-item" onclick="window.addCourse()">
+              <div class="qa-icon green">➕</div>
+              <span class="qa-label">Add Course</span>
+            </div>
+            <div class="quick-action-item" onclick="window.addFaculty()">
+              <div class="qa-icon yellow">➕</div>
+              <span class="qa-label">Add Faculty</span>
+            </div>
+            <div class="quick-action-item" onclick="window.addUser()">
+              <div class="qa-icon red">➕</div>
+              <span class="qa-label">Add User</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Widgets Grid -->
+        <div class="admin-grid">
+          <!-- Recent Activity -->
+          <div class="dashboard-widget">
+            <div class="widget-header">
+              <h3>Recent Activity</h3>
+              <a href="#" class="widget-link">View All →</a>
+            </div>
+            <div class="widget-body p-0">
+              <div class="activity-feed">
+                <div class="activity-item">
+                  <div class="activity-icon blue">📋</div>
+                  <div class="activity-content">
+                    <div class="activity-text">New student application from <strong>Zara Malik</strong></div>
+                    <div class="activity-time">5 minutes ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon green">🎓</div>
+                  <div class="activity-content">
+                    <div class="activity-text"><strong>Alice Johnson</strong> registered for CS301</div>
+                    <div class="activity-time">15 minutes ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon yellow">💰</div>
+                  <div class="activity-content">
+                    <div class="activity-text"><strong>Bob Smith</strong> fee payment received ($2,500)</div>
+                    <div class="activity-time">1 hour ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon blue">📄</div>
+                  <div class="activity-content">
+                    <div class="activity-text"><strong>Carol Williams</strong> submitted final project</div>
+                    <div class="activity-time">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon gray">📅</div>
+                  <div class="activity-content">
+                    <div class="activity-text">Faculty meeting scheduled for <strong>Aug 5</strong></div>
+                    <div class="activity-time">3 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon green">📁</div>
+                  <div class="activity-content">
+                    <div class="activity-text"><strong>Dr. Ahmed Khan</strong> uploaded course materials</div>
+                    <div class="activity-time">5 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon gray">🔒</div>
+                  <div class="activity-content">
+                    <div class="activity-text">System backup completed successfully</div>
+                    <div class="activity-time">6 hours ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column Widgets -->
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <!-- Enrollment Overview -->
+            <div class="dashboard-widget">
+              <div class="widget-header">
+                <h3>Enrollment Overview</h3>
+              </div>
+              <div class="widget-body">
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Computer Science</span>
+                  <span style="font-size:0.85rem;font-weight:600;">320</span>
+                </div>
+                <div class="progress-bar" style="margin-bottom:16px;">
+                  <div class="progress-fill blue" style="width:72%;"></div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Business Admin</span>
+                  <span style="font-size:0.85rem;font-weight:600;">245</span>
+                </div>
+                <div class="progress-bar" style="margin-bottom:16px;">
+                  <div class="progress-fill green" style="width:55%;"></div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Electrical Eng.</span>
+                  <span style="font-size:0.85rem;font-weight:600;">180</span>
+                </div>
+                <div class="progress-bar" style="margin-bottom:16px;">
+                  <div class="progress-fill yellow" style="width:40%;"></div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Medicine</span>
+                  <span style="font-size:0.85rem;font-weight:600;">150</span>
+                </div>
+                <div class="progress-bar" style="margin-bottom:16px;">
+                  <div class="progress-fill red" style="width:34%;"></div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Psychology</span>
+                  <span style="font-size:0.85rem;font-weight:600;">95</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill blue" style="width:21%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System Info -->
+            <div class="dashboard-widget">
+              <div class="widget-header">
+                <h3>System Information</h3>
+              </div>
+              <div class="widget-body">
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--secondary-100);">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Version</span>
+                  <span style="font-size:0.85rem;font-weight:500;">v2.4.0</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--secondary-100);">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Last Backup</span>
+                  <span style="font-size:0.85rem;font-weight:500;">Today, 03:00 AM</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--secondary-100);">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Active Users</span>
+                  <span style="font-size:0.85rem;font-weight:500;color:var(--success);">5</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;">
+                  <span style="font-size:0.85rem;color:var(--secondary-500);">Storage</span>
+                  <span style="font-size:0.85rem;font-weight:500;">45% Used</span>
+                </div>
+                <div class="progress-bar" style="margin-top:4px;">
+                  <div class="progress-fill yellow" style="width:45%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Students Table -->
+        <div class="dashboard-widget">
+          <div class="widget-header">
+            <h3>Recently Enrolled Students</h3>
+            <a href="#" class="widget-link" onclick="navigateTo('students'); return false;">View All →</a>
+          </div>
+          <div class="widget-body p-0">
+            <div class="table-container" style="border:none;border-radius:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span style="font-weight:600;color:var(--primary-600);font-size:0.85rem;">STU-2024-004</span></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <div class="dashboard-avatar" style="width:32px;height:32px;font-size:0.75rem;">D</div>
+                        <span style="font-weight:500;">David Brown</span>
+                      </div>
+                    </td>
+                    <td>Medicine</td>
+                    <td>1st Year</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600;color:var(--primary-600);font-size:0.85rem;">STU-2024-006</span></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <div class="dashboard-avatar" style="width:32px;height:32px;font-size:0.75rem;">F</div>
+                        <span style="font-weight:500;">Frank Garcia</span>
+                      </div>
+                    </td>
+                    <td>Business Admin</td>
+                    <td>2nd Year</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><span style="font-weight:600;color:var(--primary-600);font-size:0.85rem;">STU-2024-007</span></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:10px;">
+                        <div class="dashboard-avatar" style="width:32px;height:32px;font-size:0.75rem;">G</div>
+                        <span style="font-weight:500;">Grace Lee</span>
+                      </div>
+                    </td>
+                    <td>Psychology</td>
+                    <td>1st Year</td>
+                    <td><span class="badge badge-success">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== STUDENTS SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section" id="students-section">
+        <div class="admin-actions">
+          <div class="admin-actions-left">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="studentSearch" placeholder="Search students..." autocomplete="off">
+            </div>
+            <div class="form-group" style="margin:0;min-width:150px;">
+              <select class="form-select" style="padding:10px 12px;font-size:0.85rem;">
+                <option value="">All Courses</option>
+                <option>Computer Science</option>
+                <option>Business Administration</option>
+                <option>Electrical Engineering</option>
+                <option>Medicine</option>
+                <option>Psychology</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;min-width:130px;">
+              <select class="form-select" style="padding:10px 12px;font-size:0.85rem;">
+                <option value="">All Status</option>
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>Graduated</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-actions-right">
+            <button class="btn btn-primary" onclick="window.addStudent()">➕ Add Student</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Phone</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <a href="#" class="disabled">←</a>
+          <a href="#" class="active">1</a>
+          <a href="#">2</a>
+          <a href="#">3</a>
+          <a href="#">→</a>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== COURSES SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section" id="courses-section">
+        <div class="admin-actions">
+          <div class="admin-actions-left">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="courseSearch" placeholder="Search courses..." autocomplete="off">
+            </div>
+            <div class="form-group" style="margin:0;min-width:150px;">
+              <select class="form-select" style="padding:10px 12px;font-size:0.85rem;">
+                <option value="">All Departments</option>
+                <option>Computer Science</option>
+                <option>Business Administration</option>
+                <option>Electrical Engineering</option>
+                <option>Medicine</option>
+                <option>Psychology</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-actions-right">
+            <button class="btn btn-primary" onclick="window.addCourse()">➕ Add Course</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course Name</th>
+                <th>Instructor</th>
+                <th>Credits</th>
+                <th>Students</th>
+                <th>Status</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="coursesTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <a href="#" class="disabled">←</a>
+          <a href="#" class="active">1</a>
+          <a href="#">2</a>
+          <a href="#">→</a>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== FACULTY SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section" id="faculty-section">
+        <div class="admin-actions">
+          <div class="admin-actions-left">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="facultySearch" placeholder="Search faculty..." autocomplete="off">
+            </div>
+            <div class="form-group" style="margin:0;min-width:150px;">
+              <select class="form-select" style="padding:10px 12px;font-size:0.85rem;">
+                <option value="">All Departments</option>
+                <option>Computer Science</option>
+                <option>Business Administration</option>
+                <option>Electrical Engineering</option>
+                <option>Medicine</option>
+                <option>Psychology</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-actions-right">
+            <button class="btn btn-primary" onclick="window.addFaculty()">➕ Add Faculty</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Courses</th>
+                <th>Status</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="facultyTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <a href="#" class="disabled">←</a>
+          <a href="#" class="active">1</a>
+          <a href="#">2</a>
+          <a href="#">→</a>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== ADMISSIONS SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section" id="admissions-section">
+        <div class="admin-actions">
+          <div class="admin-actions-left">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="admissionSearch" placeholder="Search applications..." autocomplete="off">
+            </div>
+            <div class="form-group" style="margin:0;min-width:150px;">
+              <select class="form-select" style="padding:10px 12px;font-size:0.85rem;">
+                <option value="">All Status</option>
+                <option>Pending</option>
+                <option>Reviewed</option>
+                <option>Shortlisted</option>
+                <option>Accepted</option>
+                <option>Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-actions-right">
+            <span style="font-size:0.85rem;color:var(--secondary-400);background:var(--secondary-50);padding:8px 14px;border-radius:var(--radius);">📊 6 Applications</span>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="stats-grid" style="margin-bottom:24px;grid-template-columns:repeat(4,1fr);">
+          <div class="stat-card" style="padding:16px;">
+            <div class="stat-card-icon blue" style="width:40px;height:40px;font-size:1rem;">📋</div>
+            <div>
+              <div class="stat-card-value" style="font-size:1.3rem;">6</div>
+              <div class="stat-card-label">Total</div>
+            </div>
+          </div>
+          <div class="stat-card" style="padding:16px;">
+            <div class="stat-card-icon yellow" style="width:40px;height:40px;font-size:1rem;">⏳</div>
+            <div>
+              <div class="stat-card-value" style="font-size:1.3rem;">2</div>
+              <div class="stat-card-label">Pending</div>
+            </div>
+          </div>
+          <div class="stat-card" style="padding:16px;">
+            <div class="stat-card-icon green" style="width:40px;height:40px;font-size:1rem;">✅</div>
+            <div>
+              <div class="stat-card-value" style="font-size:1.3rem;">1</div>
+              <div class="stat-card-label">Accepted</div>
+            </div>
+          </div>
+          <div class="stat-card" style="padding:16px;">
+            <div class="stat-card-icon red" style="width:40px;height:40px;font-size:1rem;">❌</div>
+            <div>
+              <div class="stat-card-value" style="font-size:1.3rem;">1</div>
+              <div class="stat-card-label">Rejected</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Applicant</th>
+                <th>Program</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Phone</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admissionsTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <a href="#" class="disabled">←</a>
+          <a href="#" class="active">1</a>
+          <a href="#">→</a>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== USERS SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section" id="users-section">
+        <div class="admin-actions">
+          <div class="admin-actions-left">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="userSearch" placeholder="Search users..." autocomplete="off">
+            </div>
+            <div class="form-group" style="margin:0;min-width:150px;">
+              <select class="form-select" style="padding:10px 12px;font-size:0.85rem;">
+                <option value="">All Roles</option>
+                <option>Super Admin</option>
+                <option>Administrator</option>
+                <option>Registrar</option>
+                <option>Editor</option>
+                <option>Viewer</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-actions-right">
+            <button class="btn btn-primary" onclick="window.addUser()">➕ Add User</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Joined</th>
+                <th style="text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============================================= -->
+      <!-- ===== SETTINGS SECTION ===== -->
+      <!-- ============================================= -->
+      <div class="admin-section" id="settings-section">
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <span>Configure system settings below. Changes are applied immediately.</span>
+        </div>
+
+        <div class="settings-grid">
+          <!-- General Settings -->
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1rem;margin-bottom:20px;">🏫 General Settings</h3>
+              <div class="form-group">
+                <label class="form-label">Institution Name</label>
+                <input type="text" class="form-input" value="EduManage Institute of Technology">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Academic Year</label>
+                <select class="form-select">
+                  <option>2024-2025</option>
+                  <option selected>2025-2026</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Language</label>
+                <select class="form-select">
+                  <option>English</option>
+                  <option>Urdu</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="showAdminToast('Settings saved successfully!', 'success');">Save Settings</button>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1rem;margin-bottom:20px;">🔒 Security</h3>
+              <div class="form-group">
+                <label class="form-label">Password Policy</label>
+                <select class="form-select">
+                  <option>Standard (8+ chars)</option>
+                  <option selected>Strong (12+ chars, special)</option>
+                </select>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--secondary-100);">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Two-Factor Auth</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Require 2FA for admin accounts</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--secondary-100);">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Session Timeout</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Auto-logout after inactivity</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Login Notifications</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Email on new login</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <button class="btn btn-primary" style="margin-top:8px;" onclick="showAdminToast('Security settings updated!', 'success');">Update Security</button>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1rem;margin-bottom:20px;">🔔 Notifications</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--secondary-100);">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Email Alerts</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">New registrations & payments</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--secondary-100);">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">SMS Alerts</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Send SMS for urgent notices</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Browser Notifications</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Desktop push notifications</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <button class="btn btn-primary" style="margin-top:8px;" onclick="showAdminToast('Notification preferences saved!', 'success');">Save Preferences</button>
+            </div>
+          </div>
+
+          <!-- System -->
+          <div class="card">
+            <div class="card-body">
+              <h3 style="font-size:1rem;margin-bottom:20px;">⚙️ System</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--secondary-100);">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Maintenance Mode</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Disable public access</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--secondary-100);">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Auto Backup</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Daily system backup</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+                <div>
+                  <div style="font-size:0.9rem;font-weight:500;">Debug Mode</div>
+                  <div style="font-size:0.8rem;color:var(--secondary-400);">Enable debug logging</div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <button class="btn btn-danger" style="margin-top:8px;" onclick="showAdminToast('System settings updated!', 'success');">Update System</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== MODAL OVERLAY ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div id="modalContent"></div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
